@@ -26,7 +26,11 @@ impl Framenet{
             let mut current_inner2 = frame_elements.get_first_child();
             while let Some(frame_element_index) = current_inner2 {
                 let frame_element = doc.get_xml_element(frame_element_index);
-                current_frame.add_frame_element(frame_element.get_pc_data().to_string());
+                if let Some(frame_element_definition) = frame_element.get_attribute_value("definition".to_string()) {
+                    current_frame.add_frame_element(frame_element.get_pc_data().to_string(), frame_element_definition.to_string());
+                } else {
+                    current_frame.add_frame_element(frame_element.get_pc_data().to_string(), "".to_string());
+                }
                 current_inner2 = frame_element.get_next_sibling();
             }
             frames.push(current_frame);

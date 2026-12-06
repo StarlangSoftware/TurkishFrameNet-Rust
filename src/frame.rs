@@ -1,7 +1,8 @@
 pub struct Frame{
     name: String,
     lexical_units: Vec<String>,
-    frame_elements: Vec<String>
+    frame_elements: Vec<String>,
+    frame_element_definitions: Vec<String>,
 }
 
 impl Frame{
@@ -14,7 +15,7 @@ impl Frame{
     /// returns: Frame
     ///
     pub fn new(name: String) -> Frame{
-        Self{name, lexical_units: Vec::new(), frame_elements: Vec::new()}
+        Self{name, lexical_units: Vec::new(), frame_elements: Vec::new(), frame_element_definitions: Vec::new()}
     }
 
     /// Adds a new lexical unit to the current frame
@@ -32,9 +33,11 @@ impl Frame{
     /// # Arguments
     ///
     /// * `frame_element`: Frame element to be added
+    /// * `frame_element_definition`: Frame element definition to be added
     ///
-    pub fn add_frame_element(&mut self, frame_element: String){
+    pub fn add_frame_element(&mut self, frame_element: String, frame_element_definition: String){
         self.frame_elements.push(frame_element);
+        self.frame_element_definitions.push(frame_element_definition);
     }
 
     /// Checks if the given lexical unit exists in the current frame
@@ -71,6 +74,18 @@ impl Frame{
     ///
     pub fn get_frame_element(&self, index: usize) -> &str{
         &self.frame_elements[index]
+    }
+
+    /// Accessor for a given index in the frameElementDefinitions array.
+    ///
+    /// # Arguments
+    ///
+    /// * `index`: Index of the frame element
+    ///
+    /// returns: &str The frame element definition at position index in the frameElementDefinitions array
+    ///
+    pub fn get_frame_element_definition(&self, index: usize) -> &str{
+        &self.frame_element_definitions[index]
     }
 
     /// Returns number of lexical units in the current frame
